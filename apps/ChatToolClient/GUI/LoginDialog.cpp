@@ -1,4 +1,5 @@
 #include "LoginDialog.h"
+#include "GUI/RegisterDialog.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -107,4 +108,13 @@ LoginDialog::LoginDialog(QWidget* parent)
     // 外层布局 —— 套到 Dialog 上
     QVBoxLayout* outerLayout = new QVBoxLayout(this);
     outerLayout->addLayout(mainLayout);
+
+    // 注册按钮 —— 打开注册界面
+    connect(registerBtn_, &QPushButton::clicked, this, [this]()
+    {
+        hide();
+        RegisterDialog regDialog;
+        regDialog.exec();
+        show();
+    });
 }
