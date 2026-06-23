@@ -36,23 +36,19 @@ RegisterDialog::RegisterDialog(QWidget* parent)
     outerLayout->addWidget(stackedWidget_);
 
     // 信号连接
-    connect(passVisibleBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::onTogglePasswordVisible);
-    connect(confirmVisibleBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::onToggleConfirmVisible);
     connect(sureBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::onSureClicked);
+            this, &RegisterDialog::slot_Confirm_Clicked);
     connect(cancelBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::onCancelClicked);
+            this, &RegisterDialog::slot_Cancel_Clicked);
     connect(returnBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::onReturnToLogin);
+            this, &RegisterDialog::slot_ReturnToLogin_Clicked);
 
     // 自动返回定时器（5 秒后触发）
     returnTimer_ = new QTimer(this);
     returnTimer_->setSingleShot(true);
     returnTimer_->setInterval(5000);
     connect(returnTimer_, &QTimer::timeout,
-            this, &RegisterDialog::onReturnToLogin);
+            this, &RegisterDialog::slot_ReturnToLogin_Clicked);
 }
 
 void RegisterDialog::setupPage1(QWidget* page)
@@ -93,11 +89,8 @@ void RegisterDialog::setupPage1(QWidget* page)
     registerPasswordEdit_ = new QLineEdit(page);
     registerPasswordEdit_->setFixedHeight(30);
     registerPasswordEdit_->setEchoMode(QLineEdit::Password);
-    passVisibleBtn_ = new QPushButton(QStringLiteral("*"), page);
-    passVisibleBtn_->setFixedSize(20, 20);
     formLayout->addWidget(passLb, 2, 0);
     formLayout->addWidget(registerPasswordEdit_, 2, 1);
-    formLayout->addWidget(passVisibleBtn_, 2, 2);
 
     // 确认密码
     QLabel* confirmLb = new QLabel(QStringLiteral("确认密码："), page);
@@ -105,11 +98,8 @@ void RegisterDialog::setupPage1(QWidget* page)
     registerConfirmEdit_ = new QLineEdit(page);
     registerConfirmEdit_->setFixedHeight(30);
     registerConfirmEdit_->setEchoMode(QLineEdit::Password);
-    confirmVisibleBtn_ = new QPushButton(QStringLiteral("*"), page);
-    confirmVisibleBtn_->setFixedSize(20, 20);
     formLayout->addWidget(confirmLb, 3, 0);
     formLayout->addWidget(registerConfirmEdit_, 3, 1);
-    formLayout->addWidget(confirmVisibleBtn_, 3, 2);
 
     // 验证码
     QLabel* verifyLb = new QLabel(QStringLiteral("验证码："), page);
@@ -187,35 +177,7 @@ void RegisterDialog::setupPage2(QWidget* page)
     }
 }
 
-void RegisterDialog::onTogglePasswordVisible()
-{
-    if (registerPasswordEdit_->echoMode() == QLineEdit::Password)
-    {
-        registerPasswordEdit_->setEchoMode(QLineEdit::Normal);
-        passVisibleBtn_->setText(QStringLiteral("O"));
-    }
-    else
-    {
-        registerPasswordEdit_->setEchoMode(QLineEdit::Password);
-        passVisibleBtn_->setText(QStringLiteral("*"));
-    }
-}
-
-void RegisterDialog::onToggleConfirmVisible()
-{
-    if (registerConfirmEdit_->echoMode() == QLineEdit::Password)
-    {
-        registerConfirmEdit_->setEchoMode(QLineEdit::Normal);
-        confirmVisibleBtn_->setText(QStringLiteral("O"));
-    }
-    else
-    {
-        registerConfirmEdit_->setEchoMode(QLineEdit::Password);
-        confirmVisibleBtn_->setText(QStringLiteral("*"));
-    }
-}
-
-void RegisterDialog::onSureClicked()
+void RegisterDialog::slot_Confirm_Clicked()
 {
     // 表单校验
     if (registerUserEdit_->text().trimmed().isEmpty())
@@ -250,12 +212,12 @@ void RegisterDialog::onSureClicked()
     returnTimer_->start();
 }
 
-void RegisterDialog::onCancelClicked()
+void RegisterDialog::slot_Cancel_Clicked()
 {
     reject();
 }
 
-void RegisterDialog::onReturnToLogin()
+void RegisterDialog::slot_ReturnToLogin_Clicked()
 {
     returnTimer_->stop();
     accept();

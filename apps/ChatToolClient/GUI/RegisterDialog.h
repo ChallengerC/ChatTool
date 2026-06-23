@@ -22,11 +22,9 @@ public:
     explicit RegisterDialog(QWidget* parent = nullptr);
 
 private slots:
-    void onTogglePasswordVisible();   // 切换密码可见性
-    void onToggleConfirmVisible();    // 切换确认密码可见性
-    void onSureClicked();             // 确认注册
-    void onCancelClicked();           // 取消注册
-    void onReturnToLogin();           // 返回登录界面
+    void slot_Confirm_Clicked();        // 确认注册
+    void slot_Cancel_Clicked();         // 取消注册
+    void slot_ReturnToLogin_Clicked();  // 返回登录界面
 
 private:
     void setupPage1(QWidget* page);   // 构建注册表单页
@@ -40,9 +38,7 @@ private:
     QLineEdit*     registerUserEdit_     = nullptr; // 注册用户名输入框
     QLineEdit*     registerEmailEdit_    = nullptr; // 注册邮箱输入框
     QLineEdit*     registerPasswordEdit_ = nullptr; // 注册密码输入框
-    QPushButton*   passVisibleBtn_       = nullptr; // 密码可见性切换
     QLineEdit*     registerConfirmEdit_  = nullptr; // 确认密码输入框
-    QPushButton*   confirmVisibleBtn_    = nullptr; // 确认密码可见性切换
     QLineEdit*     registerVerifyEdit_   = nullptr; // 验证码输入框
     QPushButton*   getCodeBtn_           = nullptr; // 获取验证码按钮
     QPushButton*   sureBtn_              = nullptr; // 确认按钮
