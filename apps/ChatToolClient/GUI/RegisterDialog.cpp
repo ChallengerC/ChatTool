@@ -36,19 +36,15 @@ RegisterDialog::RegisterDialog(QWidget* parent)
     outerLayout->addWidget(stackedWidget_);
 
     // 信号连接
-    connect(sureBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::slot_Confirm_Clicked);
-    connect(cancelBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::slot_Cancel_Clicked);
-    connect(returnBtn_, &QPushButton::clicked,
-            this, &RegisterDialog::slot_ReturnToLogin_Clicked);
+    connect(sureBtn_,   &QPushButton::clicked, this, &RegisterDialog::slot_Confirm_Clicked);
+    connect(cancelBtn_, &QPushButton::clicked, this, &RegisterDialog::slot_Cancel_Clicked);
+    connect(returnBtn_, &QPushButton::clicked, this, &RegisterDialog::slot_ReturnToLogin_Clicked);
 
     // 自动返回定时器（5 秒后触发）
     returnTimer_ = new QTimer(this);
     returnTimer_->setSingleShot(true);
     returnTimer_->setInterval(5000);
-    connect(returnTimer_, &QTimer::timeout,
-            this, &RegisterDialog::slot_ReturnToLogin_Clicked);
+    connect(returnTimer_, &QTimer::timeout, this, &RegisterDialog::slot_ReturnToLogin_Clicked);
 }
 
 void RegisterDialog::setupPage1(QWidget* page)
@@ -68,7 +64,7 @@ void RegisterDialog::setupPage1(QWidget* page)
     {
         userLb->setFixedHeight(25);
         registerUserEdit_ = new QLineEdit(page);
-        registerUserEdit_->setFixedHeight(30);
+        registerUserEdit_->setFixedSize(180, 30);
     }
     formLayout->addWidget(userLb, 0, 0);
     formLayout->addWidget(registerUserEdit_, 0, 1);
@@ -78,7 +74,7 @@ void RegisterDialog::setupPage1(QWidget* page)
     {
         emailLb->setFixedHeight(25);
         registerEmailEdit_ = new QLineEdit(page);
-        registerEmailEdit_->setFixedHeight(30);
+        registerEmailEdit_->setFixedSize(180, 30);
     }
     formLayout->addWidget(emailLb, 1, 0);
     formLayout->addWidget(registerEmailEdit_, 1, 1);
@@ -87,7 +83,7 @@ void RegisterDialog::setupPage1(QWidget* page)
     QLabel* passLb = new QLabel(QStringLiteral("注册密码："), page);
     passLb->setFixedHeight(25);
     registerPasswordEdit_ = new QLineEdit(page);
-    registerPasswordEdit_->setFixedHeight(30);
+    registerPasswordEdit_->setFixedSize(180, 30);
     registerPasswordEdit_->setEchoMode(QLineEdit::Password);
     formLayout->addWidget(passLb, 2, 0);
     formLayout->addWidget(registerPasswordEdit_, 2, 1);
@@ -96,7 +92,7 @@ void RegisterDialog::setupPage1(QWidget* page)
     QLabel* confirmLb = new QLabel(QStringLiteral("确认密码："), page);
     confirmLb->setFixedHeight(25);
     registerConfirmEdit_ = new QLineEdit(page);
-    registerConfirmEdit_->setFixedHeight(30);
+    registerConfirmEdit_->setFixedSize(180, 30);
     registerConfirmEdit_->setEchoMode(QLineEdit::Password);
     formLayout->addWidget(confirmLb, 3, 0);
     formLayout->addWidget(registerConfirmEdit_, 3, 1);
@@ -107,6 +103,8 @@ void RegisterDialog::setupPage1(QWidget* page)
     registerVerifyEdit_ = new QLineEdit(page);
     registerVerifyEdit_->setFixedHeight(30);
     registerVerifyEdit_->setMaximumWidth(100);
+
+    // 获取验证码按钮
     getCodeBtn_ = new QPushButton(QStringLiteral("获取"), page);
     getCodeBtn_->setFixedSize(80, 30);
     formLayout->addWidget(verifyLb, 4, 0);

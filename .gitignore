@@ -3,3 +3,4 @@ build/
 .vscode/
 .claude/
 .claude/.DS_Store
+.codex/
